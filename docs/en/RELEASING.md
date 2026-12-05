@@ -22,7 +22,28 @@ npm run build:release -- --bundles app -- --locked
 ./src-tauri/target/release/mjp README.md
 ```
 
-Confirm the npm, Cargo, and Tauri versions agree (currently 0.1.0). On the target Mac, check window rendering, close shortcuts, live reload, and launching from a path containing spaces. The command-line and automated test results do not replace these GUI checks.
+`npm test` includes `tests/versioning.test.mjs`, which verifies that all six release version values agree and use `X.Y.Z` without leading zeros (currently 0.2.0). Confirm that the built executable prints exactly `mjp 0.2.0` followed by a newline for both `--version` and `-V`. On the target Mac, check window rendering, close shortcuts, live reload, and launching from a path containing spaces. The command-line and automated test results do not replace these GUI checks.
+
+## Versioning and source releases
+
+Use SemVer. Before 1.0, increment the minor version for new features or behavior changes, and the patch version for bug fixes alone. Bump versions only when preparing a release, rather than for every PR. The first release is `v0.2.0`, distinguishing the version with configuration support and subsequent additions, including Mermaid, from the installed 0.1.0 build.
+
+Keep these six values in five tracked files equal:
+
+- `package.json`: `version`.
+- `package-lock.json`: top-level `version` and `packages[""].version`.
+- `src-tauri/Cargo.toml`: `[package].version`.
+- `src-tauri/Cargo.lock`: `version` in the `mjp` package block.
+- `src-tauri/tauri.conf.json`: `version`.
+
+Generated files such as `node_modules/.package-lock.json` are outside this contract. `tests/versioning.test.mjs` checks the tracked values through `npm test`.
+
+1. Prepare a version-bump PR. For 0.2.0, run `npm version 0.2.0 --no-git-tag-version --ignore-scripts --offline`, edit the Cargo package version, then run `cargo metadata --offline --format-version 1 --manifest-path src-tauri/Cargo.toml > /dev/null` from the repository root to update Cargo.lock. Set the Tauri version to match. For later releases, substitute the chosen version. Verify that the lockfile changes affect only mjp's own versions and that no dependency versions change.
+2. Complete the local checks above and merge the PR into `main`.
+3. After owner approval, the Orchestrator creates an annotated `vX.Y.Z` tag on the merged `main` commit (`v0.2.0` for the first release) and publishes the tag.
+4. After owner approval, the Orchestrator creates the GitHub Release from that tag, with source only and no binary attachments. Write the release description in English, summarizing the PRs merged since the previous release; for the first release, summarize the changes included so far.
+
+Keep release history only in GitHub Releases, without a `CHANGELOG.md`, so the release description has one maintained home. Creating the tag and GitHub Release happens after the version-bump PR is merged and is outside that PR.
 
 ## Dependency updates and CI
 
@@ -45,7 +66,7 @@ After the reviewed configuration reaches the default branch:
 2. Inspect the complete set of branches and tags that will become visible, including deleted files in their history. Review author metadata and repository attachments as well as the current source.
 3. Stage only intended source and documentation. Check the staged file list; do not include generated binaries, dependency directories, local notes, or credentials. A Git source snapshot is preferable to zipping the entire working folder.
 4. Commit and push the reviewed changes when ready. Keep the current history unless there is a concrete reason to rewrite it.
-5. Change repository visibility in GitHub, then check the repository and README from a signed-out browser. Tagging 0.1.0 or creating a source release can be a separate step.
+5. Change repository visibility in GitHub, then check the repository and README from a signed-out browser. After merging the version-bump PR, follow the versioning and source release steps above to tag `v0.2.0` and create the GitHub Release with owner approval.
 
 ## Later binary distribution
 
