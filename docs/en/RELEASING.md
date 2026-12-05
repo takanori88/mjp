@@ -40,8 +40,8 @@ Generated files such as `node_modules/.package-lock.json` are outside this contr
 
 1. Prepare a version-bump PR. For 0.2.0, run `npm version 0.2.0 --no-git-tag-version --ignore-scripts --offline`, edit the Cargo package version, then run `cargo metadata --offline --format-version 1 --manifest-path src-tauri/Cargo.toml > /dev/null` from the repository root to update Cargo.lock. Set the Tauri version to match. For later releases, substitute the chosen version. Verify that the lockfile changes affect only mjp's own versions and that no dependency versions change.
 2. Complete the local checks above and merge the PR into `main`.
-3. After owner approval, the Orchestrator creates an annotated `vX.Y.Z` tag on the merged `main` commit (`v0.2.0` for the first release) and publishes the tag.
-4. After owner approval, the Orchestrator creates the GitHub Release from that tag, with source only and no binary attachments. Write the release description in English, summarizing the PRs merged since the previous release; for the first release, summarize the changes included so far.
+3. After owner approval, the repository owner creates an annotated `vX.Y.Z` tag on the merged `main` commit (`v0.2.0` for the first release) and publishes the tag.
+4. After owner approval, the repository owner creates the GitHub Release from that tag, with source only and no binary attachments. Write the release description in English, summarizing the PRs merged since the previous release; for the first release, summarize the changes included so far.
 
 Keep release history only in GitHub Releases, without a `CHANGELOG.md`, so the release description has one maintained home. Creating the tag and GitHub Release happens after the version-bump PR is merged and is outside that PR.
 

@@ -350,7 +350,7 @@ Tauriの[fs plugin](https://v2.tauri.app/plugin/file-system/)にもwatch APIは�
 
 初回の公開対象は MIT License のソースのみとする。SemVer を使い、番号はリリース時だけ上げる。1.0 より前は機能追加や振る舞いの変更でマイナー番号を、不具合修正だけならパッチ番号を上げる。最初の版を 0.2.0 とし、インストール済みの 0.1.0 と、設定ファイル対応およびその後の Mermaid などの追加を含む版を CLI の出力で区別する。
 
-npm、Cargo、Tauri の追跡対象5ファイルにある6つの値を揃える。対象は [RELEASING.md](RELEASING.md) に列挙する。別々に管理するマニフェストと lock ファイルの番号のずれを見逃さないよう、`npm test` に含まれる `tests/versioning.test.mjs` で一致を検査する。CLI の `--version` と `-V` は Cargo のパッケージバージョンから取得し、出力の完全一致をテストする。説明を重複して保守しないため、変更履歴は GitHub Releases だけに置き、CHANGELOG.md は作らない。番号を上げる PR のマージ後、持ち主の承認を得て、Orchestrator がマージ後の `main` のコミットに注釈付きの `vX.Y.Z` タグを付け、ソースのみの GitHub Release を作成する。説明は前回のリリース以降にマージした PR の要点を英語で書き、バイナリは添付しない。
+npm、Cargo、Tauri の追跡対象5ファイルにある6つの値を揃える。対象は [RELEASING.md](RELEASING.md) に列挙する。別々に管理するマニフェストと lock ファイルの番号のずれを見逃さないよう、`npm test` に含まれる `tests/versioning.test.mjs` で一致を検査する。CLI の `--version` と `-V` は Cargo のパッケージバージョンから取得し、出力の完全一致をテストする。説明を重複して保守しないため、変更履歴は GitHub Releases だけに置き、CHANGELOG.md は作らない。番号を上げる PR のマージ後、持ち主の承認を得て、リポジトリ所有者がマージ後の `main` のコミットに注釈付きの `vX.Y.Z` タグを付け、ソースのみの GitHub Release を作成する。説明は前回のリリース以降にマージした PR の要点を英語で書き、バイナリは添付しない。
 
 ヘルプとバージョンは文書を読む前に処理し、オプションと同名のファイルには `--` を用いる。初回のユーザー用 CLI インストールは単体実行ファイルのコピーとし、システム全体のインストーラーを導入しない。Apple Silicon に合わせて macOS のデプロイ最小値を 11.0 とするが、古い全 OS バージョンでの動作確認を意味しない。
 
