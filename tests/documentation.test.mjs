@@ -11,6 +11,8 @@ const documents = [
   'docs/en/YAZI.md', 'docs/ja/YAZI.md',
   'docs/en/PLAN.md', 'docs/ja/PLAN.md',
   'docs/en/PROJECT.md', 'docs/ja/PROJECT.md',
+  'docs/en/RELEASING.md', 'docs/ja/RELEASING.md',
+  'docs/en/THIRD_PARTY.md', 'docs/ja/THIRD_PARTY.md',
 ];
 
 for (const file of documents) {

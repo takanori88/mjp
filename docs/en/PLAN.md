@@ -346,7 +346,11 @@ The `build:release` entry point applies Rust source-path remapping to the applic
 
 ## 9. Source distribution
 
-The first public distribution contains source only under the MIT License. Keep the current 0.1.0 version consistent across npm, Cargo, and Tauri; derive CLI `--version` output from Cargo's package version. Handle help and version before document loading, and use `--` to preserve access to file names that look like options. The user-local CLI installation copies the self-contained executable, avoiding a system-wide installer for this first step. The app declares macOS 11.0 as its deployment minimum for Apple Silicon; this is not a claim of testing on every older macOS release.
+The first public distribution contains source only under the MIT License. Use SemVer and bump versions only for releases: before 1.0, new features or behavior changes increment the minor version, and bug fixes alone increment the patch version. Start at 0.2.0 so CLI version output distinguishes the installed 0.1.0 build from configuration support and later additions, including Mermaid.
+
+Keep the six release version values in the five tracked npm, Cargo, and Tauri files equal, as listed in [RELEASING.md](RELEASING.md). Check them in `tests/versioning.test.mjs` through `npm test` so separately maintained manifests and lockfiles cannot silently drift. Derive CLI `--version` and `-V` output from Cargo's package version and test their exact output. Keep change history only in GitHub Releases, without a CHANGELOG.md, to avoid maintaining duplicate release descriptions. After the version-bump PR is merged, the repository owner creates an annotated `vX.Y.Z` tag on the merged `main` commit and a source-only GitHub Release after owner approval. Release descriptions summarize PRs merged since the previous release in English; no binaries are attached.
+
+Handle help and version before document loading, and use `--` to preserve access to file names that look like options. The user-local CLI installation copies the self-contained executable, avoiding a system-wide installer for this first step. The app declares macOS 11.0 as its deployment minimum for Apple Silicon; this is not a claim of testing on every older macOS release.
 
 Dependencies retain their original terms. Binary release notices, Developer ID signing, notarization, and automated publishing are deferred until binary distribution is planned. Source publication keeps the existing Git history; changing repository visibility remains a separate owner action.
 
