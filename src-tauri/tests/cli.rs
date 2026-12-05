@@ -38,6 +38,19 @@ fn help_and_version_do_not_try_to_preview_piped_input() {
 }
 
 #[test]
+fn version_options_print_exactly_the_cargo_package_version() {
+    for arg in ["--version", "-V"] {
+        let output = run(&[arg], &[0xff]);
+        assert!(output.status.success());
+        assert!(output.stderr.is_empty());
+        assert_eq!(
+            output.stdout,
+            format!("mjp {}\n", env!("CARGO_PKG_VERSION")).as_bytes()
+        );
+    }
+}
+
+#[test]
 fn implicit_and_explicit_stdin_report_invalid_utf8_before_starting_a_window() {
     for args in [&[][..], &["-"][..]] {
         let output = run(args, &[0xff]);
