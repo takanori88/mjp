@@ -51,6 +51,8 @@ Keep release history only in GitHub Releases, without a `CHANGELOG.md`, so the r
 
 The [CI workflow](../../.github/workflows/ci.yml) runs on pull requests, including Dependabot PRs, and pushes to `main`. The `macOS checks` job uses a macOS 15 Apple Silicon runner, Node.js from `package.json`'s supported range, and Rust 1.99.0 with rustfmt and Clippy. It installs with `npm ci`, runs the existing tests and frontend build, then checks Rust formatting, Clippy with warnings denied, and Rust tests. It then checks the generated capabilities for the normal build, runs `cargo check --locked --features perf` and checks the perf capabilities, and runs `cargo check --locked` and checks the restored normal capabilities. Cargo checks use the committed lockfile. This is the selected CI toolchain, not verification of every Rust version allowed by the manifest.
 
+Pull requests skip the Cargo cache, formatting, Clippy, Rust test, and capability steps when they change none of `src-tauri`, `.cargo`, `rust-toolchain`, `rust-toolchain.toml`, `.github/workflows/ci.yml`, and `tests/check-capabilities.mjs`. The run summary says so, and `macOS checks` still reports a result. Pushes to `main` always run every step, so check that run after merging such a pull request.
+
 GitHub's Actions are pinned to full commit SHAs. npm downloads and Cargo registry/index/Git downloads are cached; installed modules and compiled artifacts are rebuilt. The workflow uses a read-only repository token, does not persist checkout credentials, and requires no repository secrets. It does not publish releases or perform signing or notarization. Keep the existing dependency graph, alerts, and Dependabot security-update settings.
 
 After the reviewed configuration reaches the default branch:
