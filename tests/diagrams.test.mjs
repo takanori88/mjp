@@ -64,6 +64,15 @@ for (const text of [fence('mermaid', ''), fence('const a = 1', 'js'), '    merma
   });
 }
 
+test('keeps the source with a note when diagram output has no usable content', async t => {
+  const f = setup(t, async () => '<frameset></frameset>');
+  f.render(fence('A'));
+  await settle();
+  assert.equal(f.article.querySelector('svg'), null);
+  assert.equal(f.article.querySelector('pre > code').textContent, 'A\n');
+  assert.equal(f.article.querySelector('.diagram-note').textContent, 'Cannot render this Mermaid diagram: Expected one SVG diagram');
+});
+
 test('draws sequentially in document order and reuses the loaded renderer', async t => {
   const first = deferred();
   const f = setup(t, source => source.trim() === 'A' ? first.promise : Promise.resolve(svg('B')));
