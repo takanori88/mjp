@@ -36,6 +36,7 @@ export function highlightCode(
     ALLOW_DATA_ATTR: false,
     RETURN_DOM_FRAGMENT: true,
   });
+  if (!fragment) return;
   for (const span of fragment.querySelectorAll("span[class]")) {
     // Nested scopes and embedded languages use names without the hljs prefix.
     const classes = [...span.classList].filter(name =>

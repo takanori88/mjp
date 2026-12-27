@@ -18,8 +18,8 @@ function sanitizeDiagram(output: string): Element {
     RETURN_DOM_FRAGMENT: true,
     FORBID_TAGS: ["a", "image", "feImage", "img", "video", "audio", "source", "iframe", "object", "embed", "form", "input", "button", "script"],
   });
-  const svg = fragment.firstElementChild;
-  if (fragment.children.length !== 1 || svg?.localName !== "svg" ||
+  const svg = fragment?.firstElementChild;
+  if (!fragment || fragment.children.length !== 1 || svg?.localName !== "svg" ||
     svg.namespaceURI !== "http://www.w3.org/2000/svg" ||
     [...fragment.childNodes].some(node => node !== svg && (node.nodeType !== 3 || node.textContent?.trim()))) {
     throw new Error("Expected one SVG diagram");

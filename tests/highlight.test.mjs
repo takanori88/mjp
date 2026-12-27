@@ -25,6 +25,15 @@ test('keeps highlighted output limited to text and styled spans', () => {
   }
 });
 
+test('keeps code as plain text when highlighted output has no usable content', () => {
+  const code = document.createElement('code');
+  code.textContent = 'const a = 1 < 2;';
+  highlightCode(code, 'js', () => '<frameset></frameset>');
+  assert.equal(code.children.length, 0);
+  assert.equal(code.textContent, 'const a = 1 < 2;');
+  assert.equal(code.classList.contains('hljs'), false);
+});
+
 for (const [language, source] of Object.entries(samples)) {
   test(`preserves ${language} highlight structure and text`, () => {
     const expected = document.createElement('code');
