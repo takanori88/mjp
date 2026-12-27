@@ -51,6 +51,8 @@ SemVer を使います。1.0 より前は、機能追加や振る舞いの変更
 
 [CI ワークフロー](../../.github/workflows/ci.yml) は Dependabot を含む PR と `main` への push で動作します。`macOS checks` ジョブは macOS 15 Apple Silicon Runner、`package.json` の対応範囲の Node.js、rustfmt と Clippy を含む Rust 1.99.0 を使用します。`npm ci`、既存テスト、フロントエンドビルドの後、Rust のフォーマット、警告をエラーとする Clippy、Rust テストを実行します。続いて通常ビルドの生成済み capability を検査し、`cargo check --locked --features perf` と perf 用の検査、`cargo check --locked` と通常ビルドへ戻した後の検査を実行します。Cargo の検証ではコミット済みロックファイルを使用します。これは CI に選んだツールチェーンであり、マニフェストが許容する全 Rust バージョンを検証するものではありません。
 
+PR が `src-tauri`、`.cargo`、`rust-toolchain`、`rust-toolchain.toml`、`.github/workflows/ci.yml`、`tests/check-capabilities.mjs` のいずれも変えない場合、Cargo のキャッシュ、フォーマット、Clippy、Rust テスト、capability の各ステップを省きます。その旨を実行サマリーに表示し、`macOS checks` の結果は通常どおり報告します。`main` への push では常に全ステップを実行するので、そのような PR のマージ後はこの実行結果を確認してください。
+
 GitHub 公式 Action は完全なコミット SHA で固定します。npm のダウンロードと Cargo のレジストリ・インデックス・Git ダウンロードをキャッシュし、インストール済みモジュールやコンパイル済み成果物は再構築します。リポジトリトークンは読み取り専用とし、checkout の認証情報を残さず、リポジトリシークレットを必要としません。Release 作成、署名、公証は行いません。既存の Dependency graph、各種アラート、Dependabot security updates の設定は維持します。
 
 確認済みの設定がデフォルトブランチに入った後、以下を確認します。
