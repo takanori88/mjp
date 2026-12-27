@@ -14,7 +14,7 @@
     "@tauri-apps/api": "^2.12.5",
     "dompurify": "^3.5.2",
     "highlight.js": "^11.12.0",
-    "markdown-it": "^15.0.3",
+    "markdown-it": "^15.2.2",
     "markdown-it-task-lists": "^2.1.1",
     "mermaid": "12.4.1"
   },
@@ -22,7 +22,7 @@
     "@tauri-apps/cli": "^2.13.0",
     "@types/markdown-it": "^14.2.0",
     "jsdom": "^31.0.1",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8.4.2"
   },
   "license": "MIT",
