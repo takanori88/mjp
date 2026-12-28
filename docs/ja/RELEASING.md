@@ -47,7 +47,7 @@ SemVer を使います。1.0 より前は、機能追加や振る舞いの変更
 
 ## 依存関係の更新と CI
 
-[Dependabot](../../.github/dependabot.yml) は `src-tauri` の Cargo、ルートの npm、GitHub Actions を `Asia/Tokyo` の毎週月曜日に確認し、バージョン更新 PR はエコシステムごとに最大5件まで開きます。メジャー更新も対象です。CI 成功後に人間がレビューして手動マージします。この設定では自動マージや更新のグループ化を有効にしません。PR が多く保守しにくくなった場合にグループ化を検討します。
+[Dependabot](../../.github/dependabot.yml) は `src-tauri` の Cargo、ルートの npm、GitHub Actions を毎月1日に確認し、バージョン更新 PR はエコシステムごとに最大5件まで開きます。マイナー更新とパッチ更新はエコシステムごとに1つの PR にまとめ、メジャー更新はそれぞれ個別の PR にします。セキュリティ更新はこの予定とは別に開かれます。CI 成功後に人間がレビューして手動マージします。この設定では自動マージを有効にしません。まとめた PR では、含まれる依存物ごとにリリースノートを確認し、Tauri、notify、表示に関わる依存物を含む場合は Mac の実機でもアプリを確認します。1つの依存物が原因でまとめた PR を進められない場合は、その依存物を個別に扱い、残りを先に進めます。
 
 [CI ワークフロー](../../.github/workflows/ci.yml) は Dependabot を含む PR と `main` への push で動作します。`macOS checks` ジョブは macOS 15 Apple Silicon Runner、`package.json` の対応範囲の Node.js、rustfmt と Clippy を含む Rust 1.99.0 を使用します。`npm ci`、既存テスト、フロントエンドビルドの後、Rust のフォーマット、警告をエラーとする Clippy、Rust テストを実行します。続いて通常ビルドの生成済み capability を検査し、`cargo check --locked --features perf` と perf 用の検査、`cargo check --locked` と通常ビルドへ戻した後の検査を実行します。Cargo の検証ではコミット済みロックファイルを使用します。これは CI に選んだツールチェーンであり、マニフェストが許容する全 Rust バージョンを検証するものではありません。
 
