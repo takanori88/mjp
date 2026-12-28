@@ -19,7 +19,7 @@
     "mermaid": "12.4.1"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.1",
     "@types/markdown-it": "^14.2.0",
     "jsdom": "^31.3.0",
     "typescript": "^7.1.2",
